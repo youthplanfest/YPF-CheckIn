@@ -258,4 +258,129 @@ const $=id=>document.getElementById(id);
 $('banner').addEventListener('load',()=>{$('banner').hidden=false;});$('banner').addEventListener('error',()=>{$('banner').hidden=true;});if($('banner').complete&&$('banner').naturalWidth)$('banner').hidden=false;
 $('claimForm').addEventListener('submit',async e=>{e.preventDefault();$('submit').disabled=true;$('ticket').hidden=true;$('qr').replaceChildren();$('status').textContent='Mencari tiket...';try{const u=new URL(API_URL);if(u.origin!=='https://script.google.com'||!/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname)||u.search||u.hash)throw Error('URL API belum dikonfigurasi. Hubungi panitia.');const response=await fetch(u.href,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action:'getTicket',email:$('email').value,claim:$('claim').value}),credentials:'omit',redirect:'follow'});if(!response.ok)throw Error('HTTP '+response.status);const r=await response.json();if(r.status!=='ok')throw Error(r.message||'Tiket tidak tersedia');if(typeof QRCode==='undefined')throw Error('Library QR tidak tersedia. Periksa internet.');if(typeof r.token!=='string'||!r.token)throw Error('Token tiket tidak tersedia.');$('name').textContent=r.name;$('id').textContent=r.ticketId;$('info').textContent=[r.date,r.time,r.venue].join(' · ');$('check').textContent=r.checkedIn?'Tiket sudah digunakan untuk check-in.':'';new QRCode($('qr'),{text:r.token,width:210,height:210,correctLevel:QRCode.CorrectLevel.M});$('claim').value='';$('status').textContent='';$('formSection').hidden=true;$('ticket').hidden=false;}catch(err){$('status').textContent=err.message||'Gagal menghubungi server.';}finally{$('submit').disabled=false;}});
 $('print').onclick=()=>window.print();$('reset').onclick=()=>{$('ticket').hidden=true;$('qr').replaceChildren();$('name').textContent='';$('id').textContent='';$('formSection').hidden=false;$('email').value='';$('claim').value='';};
-</script></body></html>
+
+</script>
+
+<!-- FITUR SHOW / HIDE KODE PENGAMBILAN TIKET -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const passwordInput = document.querySelector(
+    '#claimForm input[type="password"]'
+  );
+
+  if (!passwordInput) return;
+
+  const wrapper = document.createElement('div');
+  wrapper.style.position = 'relative';
+  wrapper.style.width = '100%';
+
+  passwordInput.parentNode.insertBefore(
+    wrapper, passwordInput
+  );
+
+  wrapper.appendChild(passwordInput);
+
+  passwordInput.style.paddingRight = '52px';
+
+  const toggle = document.createElement('button');
+
+  toggle.type = 'button';
+  toggle.setAttribute('aria-label', 'Tampilkan kode');
+  toggle.setAttribute('aria-pressed', 'false');
+
+  toggle.style.cssText = `
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: var(--primary, #F137A6);
+    border: none;
+    padding: 4px;
+    margin: 0;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  `;
+
+  const eye = `
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="22" height="22"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7
+               -3.6 7-10 7-10-7-10-7z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  `;
+
+  const eyeOff = `
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="22" height="22"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+      <path d="M3 3l18 18"/>
+      <path d="M10.6 10.7a2 2 0 002.7 2.7"/>
+      <path d="M9.9 5.2A10.8 10.8 0 0112 5
+               c6.4 0 10 7 10 7
+               a17 17 0 01-3 3.8"/>
+      <path d="M6.2 6.2C3.5 8.4 2 12 2 12
+               s3.6 7 10 7
+               a10 10 0 004.1-.9"/>
+    </svg>
+  `;
+
+  toggle.innerHTML = eye;
+
+  wrapper.appendChild(toggle);
+
+  toggle.addEventListener('click', function () {
+
+    const isHidden = passwordInput.type === 'password';
+
+    passwordInput.type = isHidden
+      ? 'text'
+      : 'password';
+
+    toggle.innerHTML = isHidden
+      ? eyeOff
+      : eye;
+
+    toggle.setAttribute(
+      'aria-label',
+      isHidden ? 'Sembunyikan kode' : 'Tampilkan kode'
+    );
+
+    toggle.setAttribute(
+      'aria-pressed',
+      String(isHidden)
+    );
+
+  });
+
+  const form = document.getElementById('claimForm');
+
+  form.addEventListener('submit', function () {
+    passwordInput.type = 'password';
+    toggle.innerHTML = eye;
+    toggle.setAttribute('aria-label', 'Tampilkan kode');
+    toggle.setAttribute('aria-pressed', 'false');
+  });
+
+});
+</script>
+
+</body>
+</html>
+
