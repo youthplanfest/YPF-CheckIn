@@ -1,5 +1,255 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Get My Ticket · Youth PlanFest</title><style>
-*{box-sizing:border-box}body{margin:0;background:#ffffff;color:#f137a6;font:16px system-ui,sans-serif}main{max-width:520px;margin:auto;padding:18px}section,header{background:white;border-radius:14px;padding:22px;margin-bottom:14px}header{background:#9cf0e1;color:white}h1{margin:0}label{display:block;font-weight:600;margin:12px 0 5px}input,button{font:inherit;width:100%;padding:12px;border:1px solid #9cf0e1;border-radius:8px}button{background:#9cf0e1;color:white;cursor:pointer;margin-top:12px}button:disabled{opacity:.5}#ticket{text-align:center;padding:0;overflow:hidden}#banner{width:100%;display:block}#detail{padding:24px}#qr{display:flex;justify-content:center;margin:20px auto}#status{overflow-wrap:anywhere}small{color:#52635a} [hidden]{display:none!important}@media print{body{background:white}header,#formSection,#print,#reset{display:none!important}main{padding:0}section{border:1px solid #ccc}}
+
+/* =================================
+   YPF THEME CONFIGURATION
+   EDIT WARNA PADA BAGIAN INI
+================================= */
+
+:root {
+  --page-bg: #FFFFFF;
+  --header-bg: #F137A6;
+  --header-text: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --text-color: #F137A6;
+  --primary: #F137A6;
+  --primary-text: #FFFFFF;
+  --secondary: #FCE4F3;
+  --secondary-text: #F137A6;
+  --border-color: #E5B7D5;
+  --muted-color: #666666;
+  --input-bg: #FFFFFF;
+  --success-color: #16803C;
+  --error-color: #DC2626;
+  --radius: 16px;
+}
+
+/* =================================
+   GENERAL LAYOUT
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text-color);
+  font: 16px system-ui, sans-serif;
+}
+
+main {
+  max-width: 520px;
+  margin: auto;
+  padding: 20px;
+}
+
+header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  padding: 26px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+
+header h1 {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+header p {
+  font-size: 14px;
+  margin: 0;
+}
+
+section {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+}
+
+/* =================================
+   FORM REGISTRATION
+================================= */
+
+label {
+  display: block;
+  font-weight: 600;
+  margin: 16px 0 8px;
+  color: var(--text-color);
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text-color);
+  font: inherit;
+}
+
+input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+input::placeholder {
+  color: var(--muted-color);
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 16px;
+  background: var(--primary);
+  color: var(--primary-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+small {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted-color);
+  line-height: 1.6;
+}
+
+#status {
+  margin-top: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* =================================
+   E-TICKET DESIGN
+================================= */
+
+#ticket {
+  padding: 0;
+  text-align: center;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+#banner {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: none;
+}
+
+#detail {
+  padding: 24px;
+}
+
+#ticket h2 {
+  margin: 12px 0;
+  color: var(--text-color);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+#qr {
+  background: #FFFFFF;
+  padding: 16px;
+  width: fit-content;
+  margin: 20px auto;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+#qr img,
+#qr canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+#print {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+#reset {
+  background: var(--secondary);
+  color: var(--secondary-text);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+  main {
+    padding: 14px;
+  }
+
+  header {
+    padding: 22px;
+  }
+
+  header h1 {
+    font-size: 26px;
+  }
+
+  section {
+    padding: 20px;
+  }
+}
+
+/* =================================
+   PRINT / SAVE PDF
+================================= */
+
+@media print {
+  body {
+    background: white;
+  }
+
+  main {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  header,
+  #formSection,
+  #claimForm,
+  #print,
+  #reset {
+    display: none !important;
+  }
+
+  #ticket {
+    border: none;
+    margin: 0;
+  }
+
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head><body><main><header><h1>Get My Ticket</h1><p>Youth PlanFest 2026 · 13 Desember 2026</p></header><section id="formSection"><form id="claimForm"><label for="email">Email pendaftaran</label><input id="email" type="email" required maxlength="254" autocomplete="email"><label for="claim">Kode pengambilan tiket</label><input id="claim" type="password" required pattern="[A-Za-z0-9]{12,64}" maxlength="64" autocomplete="off"><button id="submit">Get My Ticket</button></form><p id="status" role="status" aria-live="polite"></p><small>Gunakan kode yang kamu buat saat registrasi. Jika belum memiliki kode, hubungi help desk YPF.</small></section><section id="ticket" hidden><img id="banner" src="banner.png" alt="Youth PlanFest 2026" hidden><div id="detail"><small>VISITOR PASS</small><h2 id="name"></h2><strong id="id"></strong><div id="qr"></div><p id="info"></p><p id="check"></p><small>Tunjukkan QR Code atau Ticket ID kepada petugas. Jangan bagikan tiket kepada orang lain.</small><button id="print" type="button">Cetak / Simpan sebagai PDF</button><button id="reset" type="button">Kembali</button></div></section></main><script>
 'use strict';
 // GANTI URL DI BAWAH DENGAN WEB APP URL DEPLOYMENT API YPF
